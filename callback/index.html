@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-in code - Mayorkingx Publisher</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="../logo.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="brand" href="../"><img src="../logo.png" alt="" width="48" height="48"><span>Mayorkingx</span></a></header>
+<main>
+<h1>Sign-in code</h1>
+<noscript><p>This page needs JavaScript to show the sign-in details.</p></noscript>
+<div id="result" hidden>
+<p id="error" hidden></p>
+<div id="ok" hidden>
+<p>Paste this code into Mayorkingx Publisher on your computer.</p>
+<dl>
+<dt>Code</dt><dd><output id="code"></output></dd>
+<dt>State</dt><dd><output id="state"></output></dd>
+</dl>
+<button type="button" id="copy">Copy code</button>
+<p id="status" role="status"></p>
+</div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var code = q.get("code"), err = q.get("error");
+  document.getElementById("result").hidden = false;
+  if (err) {
+    var e = document.getElementById("error");
+    e.textContent = "Error: " + err + (q.get("error_description") ? " - " + q.get("error_description") : "");
+    e.hidden = false;
+  }
+  if (code) {
+    document.getElementById("ok").hidden = false;
+    document.getElementById("code").textContent = code;
+    document.getElementById("state").textContent = q.get("state") || "(none)";
+    document.getElementById("copy").addEventListener("click", function () {
+      var s = document.getElementById("status");
+      navigator.clipboard.writeText(code).then(
+        function () { s.textContent = "Copied."; },
+        function () { s.textContent = "Copy failed. Select the code and copy it by hand."; }
+      );
+    });
+  } else if (!err) {
+    document.getElementById("error").textContent = "No code found in this address.";
+    document.getElementById("error").hidden = false;
+  }
+})();
+</script>
+</main>
+<footer>
+<p><a href="../privacy/">Privacy Policy</a> · <a href="../terms/">Terms of Service</a></p>
+<p>Contact: emmasam1995@gmail.com</p>
+</footer>
+</body>
+</html>
